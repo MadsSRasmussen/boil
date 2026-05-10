@@ -1,8 +1,11 @@
 package commands
 
 import (
+	"cmp"
 	"context"
 	"fmt"
+	"slices"
+	"text/tabwriter"
 
 	"go.studsgaard.dev/boil/internal/cli"
 )
@@ -24,9 +27,16 @@ func (h *help) Name() string { return "help" }
 func (h *help) Description() string { return "Prints help" }
 
 func (h *help) Run(ctx context.Context, env *cli.Env, args []string) error {
-	for _, c := range h.lister.Commands() {
-		fmt.Fprintf(env.Stdout, "  - %s\t%s\n", c.Name(), c.Description())
+	w := tabwriter.NewWriter(env.Stdout, 0, 0, 2, ' ', 0)
+
+	cmds := h.lister.Commands()
+	slices.SortFunc(cmds, func(a, b cli.Command) int {
+		return cmp.Compare(a.Name(), b.Name())
+	})
+
+	for _, c := range cmds {
+		fmt.Fprintf(w, "  - %s\t%s\n", c.Name(), c.Description())
 	}
 
-	return nil
+	return w.Flush()
 }

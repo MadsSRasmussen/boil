@@ -9,6 +9,8 @@ import (
 
 type list struct{}
 
+func NewList() *list { return &list{} }
+
 func (l *list) Name() string { return "list" }
 
 func (l *list) Description() string { return "Lists all templates" }
@@ -20,5 +22,3 @@ func (l *list) Run(ctx context.Context, env *cli.Env, args []string) error {
 
 	return nil
 }
-
-func NewList() *list { return &list{} }
