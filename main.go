@@ -9,17 +9,25 @@ import (
 	"go.studsgaard.dev/boil/internal/cli/commands"
 )
 
-func main() {
-	app := cli.New()
+var version = "dev"
 
-	app.Register(commands.NewList())
+func main() {
+
+	reg := cli.NewRegistry()
+
+	/* Register top level commands */
+	reg.Register(commands.NewVersion(version))
+	reg.Register(commands.NewHelp(reg))
+
+	reg.Register(commands.NewList())
+
+	app := cli.NewApp(reg)
 
 	env := &cli.Env{
 		Stdin:  os.Stdin,
 		Stdout: os.Stdout,
 		Stderr: os.Stderr,
 	}
-
 	if err := app.Run(context.Background(), env, os.Args[1:]); err != nil {
 		fmt.Fprintln(env.Stderr, err)
 		os.Exit(1)

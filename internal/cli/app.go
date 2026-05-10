@@ -8,23 +8,11 @@ import (
 )
 
 type App struct {
-	commands map[string]Command
+	registry *Registry
 }
 
-type Command interface {
-	Name() string
-	Description() string
-	Run(ctx context.Context, env *Env, args []string) error
-}
-
-func (a *App) Register(cmd Command) {
-	a.commands[cmd.Name()] = cmd
-}
-
-func New() *App {
-	app := &App{commands: make(map[string]Command)}
-
-	return app
+func NewApp(reg *Registry) *App {
+	return &App{registry: reg}
 }
 
 type Env struct {
@@ -38,7 +26,7 @@ func (a *App) Run(ctx context.Context, env *Env, args []string) error {
 		return errors.New("no command specified")
 	}
 
-	cmd, ok := a.commands[args[0]]
+	cmd, ok := a.registry.Get(args[0])
 	if !ok {
 		return fmt.Errorf("unknown command: %s", args[0])
 	}
