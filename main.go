@@ -10,7 +10,7 @@ import (
 	"go.studsgaard.dev/boil/internal/cli/config"
 )
 
-var version = "dev"
+var version = resolveVersion()
 
 func main() {
 
