@@ -1,25 +1,22 @@
 package scaffold
 
 import (
+	"errors"
 	"fmt"
 	"html/template"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
 )
 
-type TemplateData struct {
-	Name string
-
-	GoVersion string
-}
-
-func Scaffold(tmplsFS fs.FS, root, dest, name string) error {
-	data := &TemplateData{
-		Name:      name,
-		GoVersion: "1.26.2",
+func Scaffold(tmplsFS fs.FS, root, dest, name string, vars map[string]string) error {
+	data := maps.Clone(vars)
+	if _, ok := data["Name"]; ok {
+		return errors.New("reserved variable name: Name")
 	}
+	data["Name"] = name
 
 	return fs.WalkDir(tmplsFS, root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {

@@ -3,7 +3,6 @@ package commands
 import (
 	"context"
 	"fmt"
-	"io/fs"
 	"os"
 	"path/filepath"
 
@@ -11,12 +10,10 @@ import (
 	"go.studsgaard.dev/boil/internal/scaffold"
 )
 
-type new struct {
-	templates fs.FS
-}
+type new struct{}
 
-func NewNew(fs fs.FS) *new {
-	return &new{templates: fs}
+func NewNew() *new {
+	return &new{}
 }
 
 func (i *new) Name() string { return "new" }
@@ -45,5 +42,5 @@ func (i *new) Run(ctx context.Context, env *cli.Env, args []string) error {
 		dest = filepath.Join(cwd, name)
 	}
 
-	return scaffold.Scaffold(i.templates, "templates/"+tmpl, dest, name)
+	return scaffold.Scaffold(env.Config.TemplatesFS, tmpl, dest, name, env.Config.Variables)
 }
