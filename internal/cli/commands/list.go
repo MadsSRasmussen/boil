@@ -8,12 +8,10 @@ import (
 	"go.studsgaard.dev/boil/internal/cli"
 )
 
-type list struct {
-	templates fs.FS
-}
+type list struct{}
 
-func NewList(fs fs.FS) *list {
-	return &list{templates: fs}
+func NewList() *list {
+	return &list{}
 }
 
 func (l *list) Name() string { return "list" }
@@ -21,7 +19,7 @@ func (l *list) Name() string { return "list" }
 func (l *list) Description() string { return "Lists all templates" }
 
 func (l *list) Run(ctx context.Context, env *cli.Env, args []string) error {
-	dirs, err := fs.ReadDir(l.templates, "templates")
+	dirs, err := fs.ReadDir(env.Config.TemplatesFS, ".")
 	if err != nil {
 		return fmt.Errorf("read dir: %w", err)
 	}

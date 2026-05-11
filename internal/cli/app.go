@@ -5,6 +5,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+
+	"go.studsgaard.dev/boil/internal/cli/config"
 )
 
 type App struct {
@@ -19,6 +21,7 @@ type Env struct {
 	Stdin  io.Reader
 	Stdout io.Writer
 	Stderr io.Writer
+	Config *config.Config
 }
 
 func (a *App) Run(ctx context.Context, env *Env, args []string) error {
