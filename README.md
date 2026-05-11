@@ -33,7 +33,8 @@ The following is a small example layout:
 ├── config.json
 └── templates/
     └── go-cli/
-        └── README.md.tmpl
+        ├── README.md.tmpl
+        └── go.mod.tmpl
 ```
 
 ## Usage
