@@ -1,7 +1,6 @@
 package commands
 
 import (
-	"context"
 	"fmt"
 	"io/fs"
 
@@ -18,7 +17,7 @@ func (l *list) Name() string { return "list" }
 
 func (l *list) Description() string { return "Lists all templates" }
 
-func (l *list) Run(ctx context.Context, env *cli.Env, args []string) error {
+func (l *list) Run(env *cli.Env, args []string) error {
 	dirs, err := fs.ReadDir(env.Config.TemplatesFS, ".")
 	if err != nil {
 		return fmt.Errorf("read dir: %w", err)

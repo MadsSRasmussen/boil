@@ -1,7 +1,6 @@
 package commands
 
 import (
-	"context"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -20,7 +19,7 @@ func (i *new) Name() string { return "new" }
 
 func (i *new) Description() string { return "Writes boilerplate" }
 
-func (i *new) Run(ctx context.Context, env *cli.Env, args []string) error {
+func (i *new) Run(env *cli.Env, args []string) error {
 	if len(args) < 3 {
 		fmt.Fprintln(env.Stderr, "usage: boil new <template> <project-name>")
 		return nil

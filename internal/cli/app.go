@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -24,7 +23,7 @@ type Env struct {
 	Config *config.Config
 }
 
-func (a *App) Run(ctx context.Context, env *Env, args []string) error {
+func (a *App) Run(env *Env, args []string) error {
 	if len(args) == 0 {
 		return errors.New("no command specified")
 	}
@@ -34,5 +33,5 @@ func (a *App) Run(ctx context.Context, env *Env, args []string) error {
 		return fmt.Errorf("unknown command: %s", args[0])
 	}
 
-	return cmd.Run(ctx, env, args)
+	return cmd.Run(env, args)
 }
