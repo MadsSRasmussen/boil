@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"os"
 
@@ -16,7 +15,6 @@ func main() {
 
 	reg := cli.NewRegistry()
 
-	/* Register top level commands */
 	reg.Register(commands.NewVersion(version))
 	reg.Register(commands.NewHelp(reg))
 
@@ -48,7 +46,7 @@ func main() {
 		Config: conf,
 	}
 
-	if err := app.Run(context.Background(), env, os.Args[1:]); err != nil {
+	if err := app.Run(env, os.Args[1:]); err != nil {
 		fmt.Fprintln(env.Stderr, err)
 		os.Exit(1)
 	}

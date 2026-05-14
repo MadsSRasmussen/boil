@@ -2,7 +2,6 @@ package commands
 
 import (
 	"cmp"
-	"context"
 	"fmt"
 	"slices"
 	"text/tabwriter"
@@ -26,7 +25,7 @@ func (h *help) Name() string { return "help" }
 
 func (h *help) Description() string { return "Prints help" }
 
-func (h *help) Run(ctx context.Context, env *cli.Env, args []string) error {
+func (h *help) Run(env *cli.Env, args []string) error {
 	w := tabwriter.NewWriter(env.Stdout, 0, 0, 2, ' ', 0)
 
 	cmds := h.lister.Commands()

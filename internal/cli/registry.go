@@ -1,11 +1,9 @@
 package cli
 
-import "context"
-
 type Command interface {
 	Name() string
 	Description() string
-	Run(ctx context.Context, env *Env, args []string) error
+	Run(env *Env, args []string) error
 }
 
 type Registry struct {
