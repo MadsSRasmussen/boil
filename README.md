@@ -60,16 +60,16 @@ An example configuration file could be:
 }
 ```
 
-**Please note that the variable `Name` is reserved for the project name when creating a new project.** This will always be overwritten when creating a template via the `boil new` command.
+**Please note that the variable `Name` is reserved for the project name when creating a new project.**
 
 Referencing variables just uses the template syntax:
 
-`~/.config/boil/templates/go-cli/README.md.tmpl`
-```md
+**~/.config/boil/templates/go-cli/README.md.tmpl**
+```txt
 # {{ .Name }}
 ```
 
-`~/.config/boil/templates/go-cli/go.mod.tmpl`
+**~/.config/boil/templates/go-cli/go.mod.tmpl**
 ```txt
 module {{ .GoVanityDomain }}/{{ .Name }}
 
