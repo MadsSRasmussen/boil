@@ -64,12 +64,12 @@ An example configuration file could be:
 
 Referencing variables just uses the template syntax:
 
-**~/.config/boil/templates/go-cli/README.md.tmpl**
+A minimal README template at: `~/.config/boil/templates/go-cli/README.md.tmpl`
 ```txt
 # {{ .Name }}
 ```
 
-**~/.config/boil/templates/go-cli/go.mod.tmpl**
+A corresponding go.mod: `~/.config/boil/templates/go-cli/go.mod.tmpl`
 ```txt
 module {{ .GoVanityDomain }}/{{ .Name }}
 
