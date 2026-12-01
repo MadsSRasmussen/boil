@@ -3,12 +3,12 @@ package scaffold
 import (
 	"errors"
 	"fmt"
-	"html/template"
 	"io/fs"
 	"maps"
 	"os"
 	"path/filepath"
 	"strings"
+	"text/template"
 )
 
 func Scaffold(tmplsFS fs.FS, root, dest, name string, vars map[string]string) error {
